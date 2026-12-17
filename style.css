@@ -1,0 +1,1500 @@
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family:
+        "Segoe UI",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--background);
+    color: var(--text);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+
+
+/* ========================================
+   2. DAY MODE — LAVENDER AND CREAM
+======================================== */
+
+:root {
+    --background: #faf7f2;
+    --surface: #fffdf9;
+
+    --accent: #9675ca;
+    --accent-hover: #8461bc;
+
+    --primary: #e6d9fa;
+    --secondary: #f2ebfa;
+
+    --received: #f2eee8;
+    --sent: #e1d1f8;
+
+    --sent-text: #3e2a52;
+
+    --text: #41364f;
+    --muted: #786b85;
+
+    --border: #eee7f0;
+    --input: #f7f3fa;
+
+    --highlight: #ffe6a7;
+    --active-highlight: #ffc85c;
+
+    --error: #b33e61;
+    --connected: #73b69b;
+
+    --glow: rgba(167, 132, 219, 0.12);
+
+    --shadow: 0 15px 55px
+              rgba(106, 78, 145, 0.08);
+}
+
+
+/* ========================================
+   3. NIGHT MODE — BLACK AND PASTEL PINK
+======================================== */
+
+body.dark {
+    color-scheme: dark;
+
+    --background: #09090b;
+    --surface: #131216;
+
+    --accent: #f2aac6;
+    --accent-hover: #e997b9;
+
+    --primary: #442b39;
+    --secondary: #2b2028;
+
+    --received: #242226;
+    --sent: #f1b3cc;
+
+    --sent-text: #391e2c;
+
+    --text: #f7edf3;
+    --muted: #b29aa8;
+
+    --border: #2d252c;
+    --input: #211b21;
+
+    --highlight: #f8d693;
+    --active-highlight: #ffb650;
+
+    --error: #ff9ab6;
+    --connected: #83c5ac;
+
+    --glow: rgba(242, 170, 198, 0.08);
+
+    --shadow: 0 15px 55px
+              rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   4. BUTTONS AND INPUTS
+======================================== */
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--text);
+}
+
+
+/* ========================================
+   5. WEBSITE HEADER
+======================================== */
+
+header {
+    width: min(1000px, 94%);
+
+    margin: 0 auto;
+
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo {
+    width: 39px;
+    height: 39px;
+
+    color: var(--accent);
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.brand:hover .logo {
+    transform: rotate(-10deg) scale(1.08);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* ========================================
+   6. HEADER BUTTONS
+======================================== */
+
+.secondary {
+    background: var(--secondary);
+    color: var(--text);
+
+    padding: 11px 17px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 18px;
+}
+
+.secondary:hover {
+    background: var(--primary);
+}
+
+#logoutButton {
+    background: transparent;
+    color: var(--muted);
+}
+
+#logoutButton:hover {
+    background: var(--secondary);
+    color: var(--text);
+}
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    color: var(--muted);
+}
+
+.icon-button:hover {
+    background: var(--secondary);
+    color: var(--accent);
+}
+
+
+/* ========================================
+   7. WELCOME SCREEN
+======================================== */
+
+#loginScreen {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            var(--glow),
+            transparent 55%
+        );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 435px;
+
+    padding: 48px 36px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 34px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+
+    animation: fadeIn 0.6s ease;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* ========================================
+   8. DECORATIVE SPARKLES
+======================================== */
+
+.sparkles {
+    color: var(--accent);
+
+    font-size: 16px;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 28px;
+
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   9. FLOATING HEART MASCOT
+======================================== */
+
+.heart {
+    display: grid;
+    place-items: center;
+
+    width: 96px;
+    height: 96px;
+
+    margin: 0 auto 28px;
+
+    border-radius: 33px;
+
+    background: var(--secondary);
+    color: var(--accent);
+
+    font-size: 55px;
+
+    box-shadow:
+        0 10px 30px var(--glow);
+
+    animation: floating 3.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0)
+                   rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-9px)
+                   rotate(3deg);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   10. WELCOME TEXT
+======================================== */
+
+.login-card h1 {
+    font-size: 28px;
+    font-weight: 650;
+
+    letter-spacing: -1px;
+    line-height: 1.3;
+
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--muted);
+
+    margin-bottom: 28px;
+}
+
+.login-card small {
+    display: block;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+
+/* ========================================
+   11. PRIVATE INVITATION BOX
+======================================== */
+
+.invitation-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 18px;
+
+    background: var(--secondary);
+
+    border-radius: 20px;
+}
+
+.lock-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--accent);
+
+    flex-shrink: 0;
+}
+
+#inviteStatus {
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    text-align: left;
+}
+
+
+/* ========================================
+   12. MAIN CHAT CONTAINER
+======================================== */
+
+#chatScreen {
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    width: min(900px, 94%);
+
+    margin: 0 auto 26px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    animation: fadeIn 0.4s ease;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* ========================================
+   13. CONTACT HEADER
+======================================== */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 19px 25px;
+
+    border-bottom: 1px solid var(--border);
+
+    flex-shrink: 0;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: var(--text);
+
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info h2 {
+    font-size: 18px;
+    font-weight: 600;
+
+    letter-spacing: -0.3px;
+
+    margin-bottom: 5px;
+}
+
+.header-heart {
+    color: var(--accent);
+
+    font-size: 30px;
+
+    user-select: none;
+
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* ========================================
+   14. CONNECTION STATUS
+======================================== */
+
+.status-container {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--muted);
+}
+
+.status-dot.connected {
+    background: var(--connected);
+
+    box-shadow:
+        0 0 6px var(--connected);
+}
+
+#connectionStatus {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   15. SEARCH PANEL
+======================================== */
+
+#searchPanel {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    animation: fadeIn 0.25s ease;
+
+    flex-shrink: 0;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid transparent;
+    border-radius: 16px;
+
+    padding: 12px 16px;
+
+    font-size: 15px;
+}
+
+#searchInput:focus {
+    outline: none;
+
+    border-color: var(--accent);
+}
+
+#searchCount {
+    color: var(--muted);
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#previousResult,
+#nextResult,
+#closeSearch {
+    font-size: 21px;
+}
+
+
+/* ========================================
+   16. SEARCH HIGHLIGHTS
+======================================== */
+
+mark {
+    background: var(--highlight);
+    color: #352915;
+
+    border-radius: 4px;
+
+    padding: 0 2px;
+}
+
+mark.active {
+    background: var(--active-highlight);
+
+    outline: 2px solid #eca535;
+}
+
+
+/* ========================================
+   17. CONVERSATION AREA
+======================================== */
+
+#messages {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 24px 32px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--primary)
+        transparent;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ========================================
+   18. CUSTOM SCROLLBAR
+======================================== */
+
+#messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#messages::-webkit-scrollbar-thumb {
+    background: var(--primary);
+
+    border-radius: 20px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+
+/* ========================================
+   19. EMPTY CONVERSATION
+======================================== */
+
+.empty-chat {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 20px;
+}
+
+.empty-heart {
+    display: grid;
+    place-items: center;
+
+    width: 85px;
+    height: 85px;
+
+    background: var(--secondary);
+    color: var(--accent);
+
+    border-radius: 30px;
+
+    font-size: 52px;
+
+    margin-bottom: 22px;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+.empty-chat h3 {
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--text);
+
+    margin-bottom: 8px;
+
+    letter-spacing: -0.5px;
+}
+
+.empty-chat p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   20. MESSAGE BUBBLES
+======================================== */
+
+.message {
+    display: flex;
+    flex-direction: column;
+
+    width: fit-content;
+    max-width: 75%;
+
+    margin: 10px 0;
+}
+
+.message.sent {
+    margin-left: auto;
+
+    align-items: flex-end;
+}
+
+.message.received {
+    margin-right: auto;
+
+    align-items: flex-start;
+}
+
+.bubble {
+    max-width: 100%;
+
+    padding: 12px 17px;
+
+    line-height: 1.55;
+    font-size: 15px;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   21. SENT MESSAGES
+======================================== */
+
+.sent .bubble {
+    background: var(--sent);
+    color: var(--sent-text);
+
+    border-radius:
+        22px 22px 5px 22px;
+}
+
+
+/* ========================================
+   22. RECEIVED MESSAGES
+======================================== */
+
+.received .bubble {
+    background: var(--received);
+    color: var(--text);
+
+    border-radius:
+        22px 22px 22px 5px;
+}
+
+
+/* ========================================
+   23. NEW MESSAGE ANIMATION
+======================================== */
+
+.message.new {
+    animation: messageAppear 0.25s ease;
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(8px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ========================================
+   24. TIMESTAMPS
+======================================== */
+
+.timestamp {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    margin: 5px 6px 0;
+}
+
+
+/* ========================================
+   25. DATE SEPARATORS
+======================================== */
+
+.date-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    margin: 26px 0;
+}
+
+.date-divider::before,
+.date-divider::after {
+    content: "";
+
+    height: 1px;
+    max-width: 65px;
+
+    flex: 1;
+
+    background: var(--border);
+}
+
+
+/* ========================================
+   26. LOAD EARLIER MESSAGES
+======================================== */
+
+.load-older {
+    display: flex;
+
+    margin: 0 auto 18px;
+
+    background: var(--secondary);
+    color: var(--text);
+
+    padding: 10px 18px;
+
+    border-radius: 18px;
+
+    font-size: 13px;
+}
+
+.load-older:hover {
+    background: var(--primary);
+}
+
+
+/* ========================================
+   27. SCROLL TO BOTTOM BUTTON
+======================================== */
+
+#scrollButton {
+    position: absolute;
+
+    right: 25px;
+    bottom: 100px;
+
+    z-index: 5;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    font-size: 23px;
+
+    animation: fadeIn 0.2s ease;
+}
+
+#scrollButton:hover {
+    background: var(--secondary);
+
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   28. TYPING INDICATOR
+======================================== */
+
+#typingIndicator {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 7px 30px 12px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    background: var(--received);
+
+    padding: 11px 14px;
+
+    border-radius: 18px 18px 18px 5px;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+
+    background: var(--accent);
+
+    border-radius: 50%;
+
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   29. MESSAGE INPUT CONTAINER
+======================================== */
+
+#messageForm {
+    display: flex;
+    align-items: flex-end;
+
+    gap: 12px;
+
+    padding: 17px 22px;
+
+    border-top: 1px solid var(--border);
+
+    flex-shrink: 0;
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid transparent;
+    border-radius: 25px;
+
+    padding: 14px 18px;
+
+    font-size: 16px;
+    line-height: 22px;
+
+    resize: none;
+
+    max-height: 130px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.3s ease;
+}
+
+#messageInput:focus {
+    outline: none;
+
+    border-color: var(--accent);
+}
+
+
+/* ========================================
+   30. SEND BUTTON
+======================================== */
+
+#sendButton {
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    color: white;
+
+    box-shadow:
+        0 4px 14px var(--glow);
+}
+
+body.dark #sendButton {
+    color: #351c29;
+}
+
+#sendButton:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+}
+
+#sendButton:active {
+    transform: scale(0.9);
+}
+
+#sendButton svg {
+    transition: transform 0.25s ease;
+}
+
+#sendButton:hover svg {
+    transform: translate(2px, -2px);
+}
+
+
+/* ========================================
+   31. QUICK HEART BUTTON
+======================================== */
+
+#heartButton {
+    width: 40px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+
+    font-size: 33px;
+}
+
+#heartButton:hover {
+    transform: scale(1.2);
+}
+
+#heartButton:active {
+    transform: scale(0.85);
+}
+
+
+/* ========================================
+   32. ERROR MESSAGES
+======================================== */
+
+.error {
+    color: var(--error);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.error:not(:empty) {
+    padding: 12px 18px;
+}
+
+
+/* ========================================
+   33. TABLET RESPONSIVENESS
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    header {
+        width: 95%;
+    }
+
+    #chatScreen {
+        width: 95%;
+    }
+
+    #messages {
+        padding: 20px 24px;
+    }
+
+    .message {
+        max-width: 80%;
+    }
+}
+
+
+/* ========================================
+   34. MOBILE RESPONSIVENESS
+======================================== */
+
+@media screen and (max-width: 700px) {
+
+    header {
+        width: 100%;
+
+        min-height: 62px;
+
+        padding: 0 16px;
+    }
+
+    .brand {
+        font-size: 21px;
+
+        gap: 6px;
+    }
+
+    .logo {
+        width: 33px;
+        height: 33px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .secondary {
+        padding: 9px 12px;
+
+        font-size: 13px;
+    }
+
+    #loginScreen {
+        padding: 18px;
+    }
+
+    .login-card {
+        padding: 38px 24px;
+
+        border-radius: 28px;
+    }
+
+    .login-card h1 {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .heart {
+        width: 88px;
+        height: 88px;
+
+        font-size: 50px;
+    }
+
+    .invitation-box {
+        padding: 16px;
+    }
+
+    #inviteStatus {
+        font-size: 13px;
+    }
+
+    #chatScreen {
+        width: 100%;
+
+        margin: 0;
+
+        border-radius: 24px 24px 0 0;
+
+        border-bottom: none;
+
+        box-shadow: none;
+    }
+
+    .chat-header {
+        padding: 15px 18px;
+
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 43px;
+        height: 43px;
+
+        font-size: 18px;
+    }
+
+    .contact-info h2 {
+        font-size: 16px;
+    }
+
+    .header-heart {
+        font-size: 25px;
+    }
+
+    #connectionStatus {
+        font-size: 11px;
+    }
+
+    #messages {
+        padding: 16px;
+    }
+
+    .message {
+        max-width: 83%;
+    }
+
+    .bubble {
+        padding: 11px 15px;
+
+        font-size: 15px;
+    }
+
+    .timestamp {
+        font-size: 10px;
+    }
+
+    .date-divider {
+        font-size: 11px;
+
+        margin: 20px 0;
+    }
+
+    #messageForm {
+        gap: 7px;
+
+        padding: 12px;
+
+        padding-bottom:
+            calc(
+                12px +
+                env(safe-area-inset-bottom)
+            );
+    }
+
+    #messageInput {
+        padding: 12px 15px;
+
+        font-size: 16px;
+    }
+
+    #heartButton {
+        width: 32px;
+        height: 46px;
+
+        font-size: 28px;
+    }
+
+    #sendButton {
+        width: 46px;
+        height: 46px;
+    }
+
+    #searchPanel {
+        padding: 10px 12px;
+
+        gap: 3px;
+    }
+
+    #searchInput {
+        font-size: 16px;
+
+        padding: 11px 12px;
+    }
+
+    #searchCount {
+        font-size: 11px;
+    }
+
+    .icon-button {
+        width: 34px;
+        height: 38px;
+    }
+
+    #scrollButton {
+        width: 40px;
+        height: 40px;
+
+        right: 17px;
+        bottom: calc(
+            85px +
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    #typingIndicator {
+        padding: 6px 18px 10px;
+    }
+}
+
+
+/* ========================================
+   35. SMALL MOBILE DEVICES
+======================================== */
+
+@media screen and (max-width: 380px) {
+
+    header {
+        padding: 0 12px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .logo {
+        width: 29px;
+        height: 29px;
+    }
+
+    .secondary {
+        font-size: 12px;
+
+        padding: 9px 10px;
+    }
+
+    .login-card {
+        padding: 28px 18px;
+    }
+
+    .login-card h1 {
+        font-size: 22px;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    .bubble {
+        font-size: 14px;
+    }
+
+    #messages {
+        padding: 12px;
+    }
+
+    .header-heart {
+        display: none;
+    }
+
+    #searchPanel {
+        gap: 2px;
+    }
+}
+
+
+/* ========================================
+   36. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+}

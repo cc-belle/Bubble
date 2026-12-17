@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <!-- ========================================
+         WEBSITE SETTINGS
+    ========================================= -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1,
+                   viewport-fit=cover">
+
+    <meta name="theme-color" content="#faf7f2">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-title"
+          content="Bubble">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Bubble ♡</title>
+
+    <!-- Stylesheet -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase Library -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+        defer>
+    </script>
+
+    <!-- JavaScript -->
+
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<body>
+
+    <!-- ========================================
+         1. WEBSITE HEADER
+    ========================================= -->
+
+    <header>
+
+        <div class="brand">
+
+            <!-- Bubble Mascot -->
+
+            <svg viewBox="0 0 64 64"
+                 class="logo"
+                 aria-hidden="true">
+
+                <path
+                    fill="currentColor"
+                    d="M32 5C-1 5-4 40 12 49L9 60
+                       26 54C70 60 75 5 32 5"/>
+
+                <!-- Eyes -->
+
+                <circle
+                    cx="22"
+                    cy="29"
+                    r="2.5"
+                    fill="white"/>
+
+                <circle
+                    cx="41"
+                    cy="29"
+                    r="2.5"
+                    fill="white"/>
+
+                <!-- Smile -->
+
+                <path
+                    d="M27 34q5 6 10 0"
+                    stroke="white"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"/>
+
+                <!-- Sparkle -->
+
+                <path
+                    fill="currentColor"
+                    d="M53 0q1 10 11 11-10 1-11 11
+                       -1-10-11-11Q52 10 53 0"/>
+
+            </svg>
+
+            <span>Bubble</span>
+
+        </div>
+
+
+        <!-- Header Buttons -->
+
+        <div class="header-actions">
+
+            <button
+                id="themeButton"
+                class="secondary">
+
+                ☾ Night
+
+            </button>
+
+            <button
+                id="logoutButton"
+                class="secondary"
+                hidden>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         2. PRIVATE INVITATION SCREEN
+    ========================================= -->
+
+    <main id="loginScreen">
+
+        <div class="login-card">
+
+            <!-- Decorative Elements -->
+
+            <div class="sparkles">
+                ✧ ˖ ° ♡ ° ˖ ✧
+            </div>
+
+            <!-- Floating Heart -->
+
+            <div class="heart">
+                ♡
+            </div>
+
+            <!-- Welcome Message -->
+
+            <h1>Welcome to Bubble</h1>
+
+            <p class="subtitle">
+                A little space for comfort.
+            </p>
+
+            <!-- Invitation Status -->
+
+            <div class="invitation-box">
+
+                <div class="lock-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         width="22"
+                         height="22"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect
+                            x="4"
+                            y="11"
+                            width="16"
+                            height="11"
+                            rx="3"/>
+
+                        <path
+                            d="M8 11V7a4 4 0 0 1 8 0v4"/>
+
+                        <circle
+                            cx="12"
+                            cy="16"
+                            r="1"/>
+
+                    </svg>
+
+                </div>
+
+                <p id="inviteStatus"
+                   role="status">
+
+                    Open your private invitation to enter.
+
+                </p>
+
+            </div>
+
+            <!-- Login Errors -->
+
+            <p id="loginError"
+               class="error"
+               role="alert">
+            </p>
+
+            <!-- Footer Text -->
+
+            <small>
+                Two souls. One little space.
+            </small>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         3. MAIN CHAT SCREEN
+    ========================================= -->
+
+    <main id="chatScreen" hidden>
+
+        <!-- Contact Header -->
+
+        <div class="chat-header">
+
+            <!-- Profile Avatar -->
+
+            <div class="avatar"
+                 id="avatar">
+
+                M
+
+            </div>
+
+            <!-- Contact Details -->
+
+            <div class="contact-info">
+
+                <h2 id="contactName">
+                    Mohsin
+                </h2>
+
+                <div class="status-container">
+
+                    <span id="statusDot"
+                          class="status-dot">
+                    </span>
+
+                    <span id="connectionStatus">
+
+                        Connecting...
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Search Button -->
+
+            <button
+                id="searchButton"
+                class="icon-button"
+                aria-label="Search conversation">
+
+                <svg viewBox="0 0 24 24"
+                     width="22"
+                     height="22"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round">
+
+                    <circle
+                        cx="11"
+                        cy="11"
+                        r="7"/>
+
+                    <path
+                        d="M20 20L16 16"/>
+
+                </svg>
+
+            </button>
+
+            <!-- Decorative Heart -->
+
+            <div class="header-heart">
+
+                ♡
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             4. SEARCH BAR
+        ========================================= -->
+
+        <div id="searchPanel" hidden>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search our memories..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search messages">
+
+            <span id="searchCount">
+            </span>
+
+            <button
+                id="previousResult"
+                class="icon-button"
+                aria-label="Previous result">
+
+                ↑
+
+            </button>
+
+            <button
+                id="nextResult"
+                class="icon-button"
+                aria-label="Next result">
+
+                ↓
+
+            </button>
+
+            <button
+                id="closeSearch"
+                class="icon-button"
+                aria-label="Close search">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- ========================================
+             5. CONVERSATION AREA
+        ========================================= -->
+
+        <div id="messages">
+
+            <!-- Empty Conversation -->
+
+            <div class="empty-chat">
+
+                <div class="empty-heart">
+
+                    ♡
+
+                </div>
+
+                <h3>
+                    Just the two of us.
+                </h3>
+
+                <p>
+                    Every little story starts somewhere.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             6. SCROLL TO LATEST MESSAGE
+        ========================================= -->
+
+        <button
+            id="scrollButton"
+            aria-label="Scroll to latest message"
+            hidden>
+
+            ↓
+
+        </button>
+
+
+        <!-- ========================================
+             7. TYPING INDICATOR
+        ========================================= -->
+
+        <div id="typingIndicator" hidden>
+
+            <div class="typing-dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+            <span id="typingText">
+
+                Typing...
+
+            </span>
+
+        </div>
+
+
+        <!-- ========================================
+             8. ERROR NOTIFICATIONS
+        ========================================= -->
+
+        <div id="chatError"
+             class="error"
+             role="alert">
+        </div>
+
+
+        <!-- ========================================
+             9. MESSAGE INPUT
+        ========================================= -->
+
+        <form id="messageForm">
+
+            <!-- Heart Button -->
+
+            <button
+                type="button"
+                id="heartButton"
+                aria-label="Insert heart">
+
+                ♡
+
+            </button>
+
+            <!-- Message Textbox -->
+
+            <textarea
+                id="messageInput"
+                placeholder="Write something sweet..."
+                rows="1"
+                maxlength="3000"
+                autocomplete="off"
+                aria-label="Message"
+                required></textarea>
+
+            <!-- Send Button -->
+
+            <button
+                type="submit"
+                id="sendButton"
+                aria-label="Send message">
+
+                <svg viewBox="0 0 24 24"
+                     width="21"
+                     height="21"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M22 2L11 13"/>
+
+                    <path d="M22 2L15 22
+                             L11 13L2 9L22 2Z"/>
+
+                </svg>
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
