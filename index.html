@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Bubble ♡</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="icon" href="small.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="supabase.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="small.png" alt="" /><strong>Bubble</strong><i></i
+      ><button id="home" hidden>Home</button><button id="theme">☾ Night</button
+      ><button id="out" hidden>Log out</button>
+    </header>
+    <main id="welcome">
+      <div class="card">
+        <div class="stars">✧ ˖ ° ♡ ° ˖ ✧</div>
+        <div class="heart">♡</div>
+        <h1>Welcome to Bubble</h1>
+        <p>A little space for comfort.</p>
+        <form id="login" hidden>
+          <label
+            >Profile<select id="who">
+              <option value="coca">Coca</option>
+              <option value="mohsin">Mohsin</option>
+            </select></label
+          >
+          <input
+            id="pass"
+            type="password"
+            aria-label="Password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="primary">Sign in ♡</button>
+        </form>
+        <div id="member" hidden>
+          <p id="name"></p>
+          <button id="enter" class="primary">Enter Bubble ♡</button>
+          <details>
+            <summary>Set or change my password</summary>
+            <form id="change">
+              <input
+                id="fresh"
+                type="password"
+                required
+                autocomplete="new-password"
+                placeholder="New password (12+ characters)"
+                aria-label="New password"
+                minlength="12"
+              /><button>Save password</button>
+            </form>
+          </details>
+        </div>
+        <p id="status" role="status">Checking your session…</p>
+        <small>Two souls. One little space.</small>
+      </div>
+    </main>
+    <main id="chat" hidden>
+      <nav>
+        <div><b id="other"></b><small id="state"></small></div>
+        <i></i><button id="find">Search</button
+        ><button id="alerts">Alerts</button>
+      </nav>
+      <section id="tools" hidden>
+        <input
+          id="query"
+          placeholder="Search loaded messages"
+          aria-label="Search loaded messages"
+        /><small id="count"></small><button id="prev">↑</button
+        ><button id="next">↓</button>
+      </section>
+      <section id="prefs" hidden>
+        <button id="push">Enable phone alerts</button
+        ><button id="sound">Sound off</button>
+      </section>
+      <div id="feed"></div>
+      <button id="down" hidden>Latest ↓</button> <small id="typing"></small
+      ><small id="notice" role="status"></small>
+      <form id="compose">
+        <button type="button" id="love" aria-label="Insert heart">♡</button
+        ><textarea
+          id="text"
+          rows="1"
+          maxlength="3000"
+          placeholder="Write something sweet…"
+          aria-label="Message"
+          required
+        ></textarea
+        ><button class="primary" id="send">Send</button>
+      </form>
+    </main>
+  </body>
+</html>

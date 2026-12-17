@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  --bg: #faf7f2;
+  --paper: #fffdf9;
+  --ink: #41364f;
+  --muted: #786b85;
+  --tint: #f2ebfa;
+  --rose: #e1d1f8;
+  --strong: #805bb7;
+  --line: #eee7f0;
+  --grey: #f2eee8;
+  --btn: white;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --paper: #131216;
+  --ink: #f7edf3;
+  --muted: #c4abba;
+  --tint: #30232b;
+  --rose: #f1b3cc;
+  --strong: #f2aac6;
+  --line: #332731;
+  --grey: #262328;
+  --btn: #381929;
+}
+header,
+nav,
+section,
+#compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+header {
+  margin: 0 auto;
+  width: min(100%, 960px);
+}
+header img {
+  width: 36px;
+  border-radius: 14px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+i {
+  flex: 1;
+}
+button,
+input,
+select,
+textarea {
+  border: 0;
+  background: var(--tint);
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+  border-radius: 16px;
+  padding: 12px;
+}
+button,
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.5;
+}
+button:active {
+  transform: scale(0.96);
+}
+.primary {
+  background: var(--strong);
+  color: var(--btn);
+}
+main {
+  flex: 1;
+  min-height: 0;
+}
+#welcome {
+  overflow: auto;
+  display: flex;
+  padding: 16px;
+}
+.card,
+#chat {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: 0 15px 55px #694d900e;
+}
+.card {
+  width: min(100%, 430px);
+  margin: auto;
+  text-align: center;
+  padding: 34px;
+}
+.heart {
+  background: var(--tint);
+  width: 86px;
+  line-height: 86px;
+  font-size: 52px;
+  border-radius: 30px;
+  color: var(--strong);
+  margin: 24px auto;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.stars {
+  color: var(--strong);
+  letter-spacing: 6px;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+p,
+small {
+  color: var(--muted);
+  font-size: 14px;
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+.card input,
+.card button,
+select {
+  width: 100%;
+  margin: 6px auto;
+}
+.card label {
+  text-align: left;
+  display: block;
+  font-size: 13px;
+}
+details {
+  margin-top: 12px;
+}
+summary,
+#status,
+#notice {
+  color: var(--strong);
+}
+#chat {
+  display: flex;
+  flex-direction: column;
+  width: min(96%, 850px);
+  margin: 0 auto 16px;
+  position: relative;
+  overflow: hidden;
+}
+nav,
+section {
+  border-bottom: 1px solid var(--line);
+}
+#query,
+textarea {
+  flex: 1;
+}
+#feed {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 5%;
+  text-align: center;
+  overflow-anchor: none;
+}
+article {
+  width: fit-content;
+  max-width: 82%;
+  text-align: left;
+  margin: 12px 0;
+}
+article div {
+  background: var(--grey);
+  border-radius: 21px 21px 21px 5px;
+  padding: 10px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.mine {
+  margin-left: auto;
+  text-align: right;
+}
+.mine div {
+  background: var(--rose);
+  color: #382344;
+  border-radius: 21px 21px 5px 21px;
+}
+article small {
+  margin: 4px 6px;
+  font-size: 11px;
+}
+.seen {
+  color: var(--strong);
+  font-weight: 600;
+}
+time {
+  display: block;
+  margin: 20px auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+#compose {
+  border-top: 1px solid var(--line);
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+textarea {
+  resize: none;
+  max-height: 114px;
+}
+#love {
+  font-size: 28px;
+  color: var(--strong);
+  padding: 0 5px;
+  background: none;
+}
+#typing,
+#notice {
+  padding: 0 16px;
+}
+#down {
+  position: absolute;
+  right: 14px;
+  bottom: 110px;
+  border: 1px solid var(--line);
+}
+mark {
+  background: #ffe698;
+  color: #342420;
+}
+mark.active {
+  outline: 3px solid orange;
+}
+@media (max-width: 600px) {
+  #chat {
+    width: 100%;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+  }
+  header,
+  nav,
+  section {
+    padding: 8px;
+    gap: 5px;
+  }
+  button {
+    padding: 11px 9px;
+    font-size: 13px;
+  }
+  #feed {
+    padding: 8px 12px;
+  }
+  .card {
+    padding: 25px 20px;
+  }
+  strong {
+    font-size: 18px;
+  }
+  header img {
+    width: 28px;
+  }
+  #prefs {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    animation: none;
+  }
+}
