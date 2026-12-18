@@ -617,3 +617,129 @@ $("push").onclick = async () => {
   }
 };
 start().catch(() => say("Check config.js and your internet connection."));
+
+// ========================================
+// PASSWORD VISIBILITY TOGGLE
+// ========================================
+
+function addPasswordToggle(inputId) {
+
+    const input = document.getElementById(inputId);
+
+    if (!input || input.closest(".password-wrapper")) {
+        return;
+    }
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "password-wrapper";
+
+    input.parentNode.insertBefore(wrapper, input);
+
+    wrapper.appendChild(input);
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "eye-button";
+
+    // Eye icon
+
+    const eyeOpen = `
+        <svg width="21" height="21"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M2 12s3.5-7 10-7
+                     10 7 10 7-3.5 7-10 7
+                     S2 12 2 12Z"/>
+
+            <circle cx="12" cy="12" r="3"/>
+
+        </svg>
+    `;
+
+    // Crossed-out eye icon
+
+    const eyeClosed = `
+        <svg width="21" height="21"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M3 3L21 21"/>
+
+            <path d="M10.5 5.2
+                     A10 10 0 0 1 12 5
+                     C19 5 22 12 22 12
+                     A18 18 0 0 1 19 16"/>
+
+            <path d="M6 6
+                     C3.5 8 2 12 2 12
+                     S5 19 12 19
+                     A10 10 0 0 0 17 17"/>
+
+            <path d="M9.9 9.9
+                     A3 3 0 0 0 14.1 14.1"/>
+
+        </svg>
+    `;
+
+    function updateVisibility(visible) {
+
+        input.type = visible ? "text" : "password";
+
+        button.innerHTML = visible
+            ? eyeClosed
+            : eyeOpen;
+
+        button.setAttribute(
+            "aria-label",
+            visible ? "Hide password" : "Show password"
+        );
+
+        button.setAttribute("aria-pressed", visible);
+    }
+
+    updateVisibility(false);
+
+    button.addEventListener("click", () => {
+
+        updateVisibility(input.type === "password");
+    });
+
+    // Hide password again after submitting
+
+    input.form?.addEventListener("submit", () => {
+
+        updateVisibility(false);
+    });
+
+    // Hide password when leaving the app
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+            updateVisibility(false);
+        }
+    });
+
+    wrapper.appendChild(button);
+}
+
+
+// Login password
+
+addPasswordToggle("pass");
+
+
+// Change password
+
+addPasswordToggle("fresh");
