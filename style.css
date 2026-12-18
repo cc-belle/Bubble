@@ -340,3 +340,68 @@ mark.active {
     transform: translateY(-50%) scale(0.9);
 }
 
+/* ========================================
+   FIX PASSWORD EYE ICON POSITION
+======================================== */
+
+.card .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 6px 0;
+}
+
+.card .password-wrapper input {
+    width: 100%;
+    padding-right: 50px;
+    margin: 0;
+}
+
+.card .password-wrapper .eye-button {
+    position: absolute;
+
+    right: 8px;
+    left: auto;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    z-index: 2;
+}
+
+.card .password-wrapper .eye-button svg {
+    width: 20px;
+    height: 20px;
+
+    pointer-events: none;
+}
+
+.card .password-wrapper .eye-button:hover {
+    color: var(--strong);
+    background: transparent;
+}
+
+.card .password-wrapper .eye-button:active {
+    transform: translateY(-50%) scale(0.9);
+}
+
