@@ -77,22 +77,48 @@ async function start() {
   }
 }
 $("login").onsubmit = async (e) => {
-  e.preventDefault();
-  const button = e.submitter || $("login").querySelector("button");
-  button.disabled = true;
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email: $("who").value + "@bubble.com",
-      password: $("pass").value,
-    });
-    $("pass").value = "";
-    if (error) return say("Check your profile and password.");
-    await welcome(data.user);
-  } catch {
-    say("Could not connect. Please try again.");
-  } finally {
-    button.disabled = false;
-  }
+
+    e.preventDefault();
+
+    const button = e.submitter ||
+        $("login").querySelector("button");
+
+    button.disabled = true;
+
+    try {
+
+        const email = $("who").value + "@bubble.com";
+
+        const { data, error } =
+            await db.auth.signInWithPassword({
+
+                email: email,
+                password: $("pass").value
+
+            });
+
+        $("pass").value = "";
+
+        if (error) {
+
+            return say(
+                "Login v2 · " +
+                (error.code || error.status ||
+                "Connection error") +
+                " · " + email
+            );
+        }
+
+        await welcome(data.user);
+
+    } catch (error) {
+
+        say("Could not connect. Please try again.");
+
+    } finally {
+
+        button.disabled = false;
+    }
 };
 async function welcome(user) {
   const { data } = await db
