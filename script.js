@@ -82,7 +82,7 @@ $("login").onsubmit = async (e) => {
   button.disabled = true;
   try {
     const { data, error } = await db.auth.signInWithPassword({
-      email: $("who").value + "@bubble.example.com",
+      email: $("who").value + "@bubble.com",
       password: $("pass").value,
     });
     $("pass").value = "";
